@@ -1,0 +1,58 @@
+/* Layout: a guide site — top bar, home with first-week checklist + topic grid, article view routed by #hash */
+:root{
+  --bg:#f6f5f2; --surface:#ffffff; --fg:#1b1d22; --muted:#5e6470; --line:#dfdcd5;
+  --accent:#1f4fa3; --accent-fg:#ffffff; --soft:#e8eef8; --red:#c4372b; --note:#fff6df; --note-fg:#6b4e00;
+  --head:"Fraunces",Georgia,serif; --body:"Source Sans 3",system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#121418; --surface:#1b1e24; --fg:#e8eaee; --muted:#9aa1ad; --line:#2c3039;
+  --accent:#8db1f0; --accent-fg:#0d1526; --soft:#1e2737; --red:#ff7d70; --note:#2b2512; --note-fg:#f0d58a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121418; --surface:#1b1e24; --fg:#e8eaee; --muted:#9aa1ad; --line:#2c3039;
+  --accent:#8db1f0; --accent-fg:#0d1526; --soft:#1e2737; --red:#ff7d70; --note:#2b2512; --note-fg:#f0d58a; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.65}
+.x-demo{background:var(--fg);color:var(--bg);font-size:13px;text-align:center;padding:6px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.logo{font-family:var(--head);font-weight:700;font-size:22px;color:var(--fg);text-decoration:none}
+.logo span{color:var(--red)}
+.bar nav{display:flex;gap:14px;font-size:15px;flex-wrap:wrap}
+.bar nav a{color:var(--muted);text-decoration:none}
+a{color:var(--accent)}
+a:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.hero{padding-block:34px 10px}
+.hero h1{font-family:var(--head);font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0 0 10px;text-wrap:balance}
+.hero p{color:var(--muted);max-width:56ch;margin:0}
+h2{font-family:var(--head);font-size:24px;margin:34px 0 12px}
+.check{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:6px 18px}
+.check label{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check label:last-child{border-bottom:0}
+.check input{margin-top:5px;accent-color:var(--accent);width:18px;height:18px}
+.check .when{font-size:13px;color:var(--muted);white-space:nowrap}
+.check a{font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:440px){.grid{grid-template-columns:1fr}}
+.tile{display:block;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;text-decoration:none;color:var(--fg)}
+.tile b{display:block;font-size:17px}
+.tile span{font-size:14px;color:var(--muted)}
+.tile.soon{opacity:.6}
+article{padding-top:22px;max-width:68ch}
+.crumb{font-size:14px;color:var(--muted)}
+article h1{font-family:var(--head);font-size:clamp(28px,5vw,38px);line-height:1.2;margin:6px 0 6px;text-wrap:balance}
+.meta{font-size:14px;color:var(--muted);margin-bottom:18px}
+article h3{font-size:19px;margin:26px 0 6px}
+article ol,article ul{padding-left:22px}
+article li{margin-bottom:6px}
+.ko{font-weight:600;background:var(--soft);border-radius:6px;padding:1px 6px;white-space:nowrap}
+.box{background:var(--note);color:var(--note-fg);border-radius:12px;padding:12px 16px;font-size:15.5px;margin:18px 0}
+.phrase{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin:14px 0}
+.phrase div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.phrase div:last-child{border-bottom:0}
+.ad{border:1px dashed var(--line);border-radius:12px;padding:14px;text-align:center;color:var(--muted);font-size:13px;margin:22px 0}
+.aff{background:var(--soft);border-radius:12px;padding:12px 16px;font-size:15.5px;margin:18px 0}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+body{margin:0}
+.phrase .ko{white-space:normal}
+/* ad and partner slots stay hidden until AdSense/affiliates are approved */
+.ad,.aff{display:none}
